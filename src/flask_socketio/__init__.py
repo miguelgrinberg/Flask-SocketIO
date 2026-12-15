@@ -113,8 +113,18 @@ class SocketIO:
                            handler returns ``False`` a disconnect is issued.
                            Set to ``True`` if you need to emit events from the
                            connect handler and your client is confused when it
-                           receives events before the connection acceptance.
-                           In any other case use the default of ``False``.
+                           receives events before the connection is accepted,
+                           but note that this removes some protections against
+                           abuse from unauthenticated users. The default of
+                           ``False`` is recommended in all cases.
+    :param allow_binary_packets: When set to ``False``, the server rejects
+                                 binary packets. The default is ``True``. For
+                                 applications that do not use binary packets, a
+                                 ``False`` value eliminates security risks
+                                 associated with the handling of binary data.
+    :param max_binary_attachment_count: Set the maximum number of attachments a
+                                        binary packet can have. The default is
+                                        10.
     :param namespaces: a list of namespaces that are accepted, in addition to
                        any namespaces for which handlers have been defined. The
                        default is `['/']`, which always accepts connections to
@@ -125,10 +135,11 @@ class SocketIO:
 
     :param async_mode: The asynchronous model to use. See the Deployment
                        section in the documentation for a description of the
-                       available options. Valid async modes are "threading",
-                       "eventlet", "gevent" and "gevent_uwsgi". If this
-                       argument is not given, "eventlet" is tried first, then
-                       "gevent_uwsgi", then "gevent", and finally "threading".
+                       available options. Valid async modes are
+                       ``'threading'``, ``'eventlet'``, ``'gevent'`` and
+                       ``'gevent_uwsgi'``. If this argument is not given,
+                       ``'eventlet'`` is tried first, then ``'gevent_uwsgi'``,
+                       then ``'gevent'``, and finally ``'threading'``.
                        The first async mode that has all its dependencies
                        installed is the one that is chosen.
     :param ping_interval: The interval in seconds at which the server pings
@@ -152,7 +163,7 @@ class SocketIO:
                                   is greater than this value. The default is
                                   1024 bytes.
     :param cookie: If set to a string, it is the name of the HTTP cookie the
-                   server sends back tot he client containing the client
+                   server sends back to the client containing the client
                    session id. If set to a dictionary, the ``'name'`` key
                    contains the cookie name and other keys define cookie
                    attributes, where the value of each attribute can be a
@@ -162,11 +173,11 @@ class SocketIO:
     :param cors_allowed_origins: Origin or list of origins that are allowed to
                                  connect to this server. Only the same origin
                                  is allowed by default. Set this argument to
-                                 ``'*'`` or ``['*']`` to allow all origins, or
-                                 to ``[]`` to disable CORS handling.
+                                 ``'*'`` to allow all origins, or to ``[]`` to
+                                 disable CORS handling.
     :param cors_credentials: Whether credentials (cookies, authentication) are
-                             allowed in requests to this server. The default
-                             is ``True``.
+                             allowed in requests to this server. The default is
+                             ``True``.
     :param monitor_clients: If set to ``True``, a background task will ensure
                             inactive clients are closed. Set to ``False`` to
                             disable the monitoring task (not recommended). The
