@@ -1,5 +1,9 @@
 # Flask-SocketIO change log
 
+**Release 5.7.3** - 2026-12-15
+
+- Update docstring documentation with new server options [#10002](https://code.miguelgrinberg.com/miguelgrinberg/flask-socketio.git/issues/10002) ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-socketio.git/commit/7f88440a370f128c1e315f8b35b5ef79bdf1b86d))
+
 **Release 5.7.2** - 2026-11-02
 
 - Proper routing of an event called `*` in the catch-all handler ([commit](https://code.miguelgrinberg.com/miguelgrinberg/flask-socketio.git/commit/9143c239004b60eb70a8c2dded75491415c2fbb6)) (thanks **Gavin Zhong**!)
