@@ -45,8 +45,8 @@ def on_disconnect_test():
     disconnected = '/test'
 
 
-@socketio.on('connect', namespace='/bgtest')
-def on_bgtest_connect():
+@socketio.event(namespace='/bgtest')
+def start():
     def background_task():
         socketio.emit('bgtest', namespace='/bgtest')
 
@@ -809,6 +809,7 @@ class TestSocketIO:
     def test_background_task(self):
         client = socketio.test_client(app, namespace='/bgtest')
         assert client.is_connected(namespace='/bgtest')
+        client.emit('start', namespace='/bgtest')
         time.sleep(0.1)
         received = client.get_received('/bgtest')
         assert len(received) == 1
